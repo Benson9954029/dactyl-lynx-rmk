@@ -1,13 +1,13 @@
 [target.'cfg(all(target_arch = "arm", target_os = "none"))']
+runner = "probe-rs run --chip RP2040"
+# runner = "elf2uf2-rs -d"
+
+# Use flip-link overflow check: https://github.com/knurling-rs/flip-link
 linker = "flip-link"
-runner = "probe-rs run --chip rp2040"
-# runner = "elf2uf2-rs -d" # Use elf2uf2-rs if you don't have a debug probe
-rustflags = []
 
 [build]
-# TODO: Pick a correct compilation target for your microcontroller
-target = "thumbv6m-none-eabi"
+target = "thumbv6m-none-eabi" # Cortex-M0 and Cortex-M0+
 
 [env]
-# TODO: set DEFMT_LOG to "error" to reduce the binary size
-DEFMT_LOG = "info"
+DEFMT_LOG = "debug"
+KEYBOARD_TOML_PATH =  { value = "keyboard.toml", relative = true }
